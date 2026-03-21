@@ -31,7 +31,7 @@
 ```
 - Save the file, and run the following command: `fc-cache -f -v`
 
-# Allow adding printers from KDE System Settings
+# Allow adding printers from KDE System Settings (rather than only from within YaST)
 - Open the file `/etc/cups/cups-files.conf` and find the line that starts with `SystemGroup`. By default, its value is set to just `root`.
 - Modify this line to add the `wheel` group to it.
   ```ini
