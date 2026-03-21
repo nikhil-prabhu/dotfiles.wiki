@@ -34,7 +34,7 @@
   - Brave Browser: `rm -rf ~/.config/BraveSoftware/Brave-Browser/Default/GPUCache`
 - Restarting the application(s) after this should rebuild the GPU cache, and ideally, the issue should be resolved.
 
-# Enable automatic codec switching for Bluetooth headphones/microphones
+# Enable automatic codec switching for Bluetooth headphones/microphones (helps with meetings/calls)
 **NOTE**: This only works with PipeWire.
 
 - Ensure that wireplumber is running using the command `systemctl --user status wireplumber`
