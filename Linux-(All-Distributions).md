@@ -32,3 +32,4 @@
   - Google Chrome: `rm -rf ~/.config/google-chrome/Default/GPUCache`
   - VS Code: `rm -rf ~/.config/Code/GPUCache`
   - Brave Browser: `rm -rf ~/.config/BraveSoftware/Brave-Browser/Default/GPUCache`
+- Restarting the application(s) after this should rebuild the GPU cache, and ideally, the issue should be resolved.
