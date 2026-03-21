@@ -25,3 +25,10 @@
   UUID=<UUID>  /mnt/<MOUNT_POINT>  <FILESYSTEM>  user, data=writeback,defaults,exec,noatime,nofail,barrier=0  0  2
   ```
 - After saving the file, the drive can be mounted and selected as an additional storage drive in Steam.
+
+# Fix broken rendering in Chromium-based browsers and Electron apps (Wayland)
+- This issue usually occurs when the application's GPU cache is broken. To fix this issue, we can simply clear the `GPUCache` directory for the application.
+- For example:
+  - Google Chrome: `rm -rf ~/.config/google-chrome/Default/GPUCache`
+  - VS Code: `rm -rf ~/.config/Code/GPUCache`
+  - Brave Browser: `rm -rf ~/.config/BraveSoftware/Brave-Browser/Default/GPUCache`
