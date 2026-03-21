@@ -33,3 +33,20 @@
   - VS Code: `rm -rf ~/.config/Code/GPUCache`
   - Brave Browser: `rm -rf ~/.config/BraveSoftware/Brave-Browser/Default/GPUCache`
 - Restarting the application(s) after this should rebuild the GPU cache, and ideally, the issue should be resolved.
+
+# Enable automatic codec switching for Bluetooth headphones/microphones
+**NOTE**: This only works with PipeWire.
+
+- Ensure that wireplumber is running using the command `systemctl --user status wireplumber`
+- Create or edit the file `/usr/share/wireplumber/wireplumber.conf.d/50-bluez.conf`, and add the following content:
+  ```ini
+  monitor.bluez.properties = {
+    bluez5.enable-sbc-xq = true,
+    bluez5.enable-msbc = true,
+    bluez5.enable-hw-codec = true,
+    bluez5.autoswitch-profile = true,
+
+    # Explicitly prefer LC3 first, then fallback if needed
+    bluez5.codecs = [ "lc3", "mSBC", "SBC" ]
+  }
+- Restart relevant services: `systemctl --user restart wireplumber pipewire pipewire-pulse`
