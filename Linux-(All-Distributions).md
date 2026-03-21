@@ -9,3 +9,10 @@
   ```bash
   GTK_USE_PORTAL=1
   ```
+
+# Fix Discord (Flatpak) not working with SELinux in enforcing mode ("installation is corrupted")
+- Open a Terminal and run:
+  ```bash
+  sudo ausearch -c 'Discord' --raw | audit2allow -M discord
+  sudo semodule -i discord.pp
+  ```
