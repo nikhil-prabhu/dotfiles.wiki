@@ -16,3 +16,12 @@
   sudo ausearch -c 'Discord' --raw | audit2allow -M discord
   sudo semodule -i discord.pp
   ```
+
+# Setting up a storage device as a Steam drive
+- Create a mount point for the drive (Eg: `/mnt/Games-SSD1`). Ensure the ownership of this directory is `$USER:$USER`
+- Use the `blkid` command to get the device's UUID (Eg: `sudo blkid /dev/sda1`)
+- Add the following entry to `/etc/fstab`:
+  ```text
+  UUID=<UUID>  /mnt/<MOUNT_POINT>  <FILESYSTEM>  user, data=writeback,defaults,exec,noatime,nofail,barrier=0  0  2
+  ```
+- After saving the file, the drive can be mounted and selected as an additional storage drive in Steam.
