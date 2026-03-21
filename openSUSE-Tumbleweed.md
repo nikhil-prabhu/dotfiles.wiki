@@ -30,3 +30,13 @@
 </fontconfig>
 ```
 - Save the file, and run the following command: `fc-cache -f -v`
+
+# Allow adding printers from KDE System Settings
+- Open the file `/etc/cups/cups-files.conf` and find the line that starts with `SystemGroup`. By default, its value is set to just `root`.
+- Modify this line to add the `wheel` group to it.
+  ```ini
+  SystemGroup wheel root
+  ```
+- Save the file and restart the CUPS service: `sudo systemctl restart cups`
+- Add your user to the `wheel` group: `sudo usermod -a -G wheel $USER`
+- Log out and log in again for the group changes to take effect.
