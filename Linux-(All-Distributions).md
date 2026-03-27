@@ -50,3 +50,14 @@
     bluez5.codecs = [ "lc3", "mSBC", "SBC" ]
   }
 - Restart relevant services: `systemctl --user restart wireplumber pipewire pipewire-pulse`
+
+# Display battery percentage for Bluetooth devices using proprietary protocols
+- Run `sudo systemctl edit bluetooth.service`
+- Add the following content to the file:
+  ```ini
+  [Service]
+  ExecStart=
+  ExecStart=/usr/libexec/bluetooth/bluetoothd --experimental
+  ```
+  **NOTE**: The first blank `ExecStart=` line is required.
+- Save and exit, and run `sudo systemctl restart bluetooth.service`
