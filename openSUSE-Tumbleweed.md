@@ -51,4 +51,8 @@
   ExecStart=/usr/libexec/bluetooth/bluetoothd --experimental
   ```
   **NOTE**: The first blank `ExecStart=` line is required to tell systemd to ignore the default `ExecStart`.
-- Save and exit, and run `sudo systemctl restart bluetooth.service`
+- Save and exit, and run:
+  ```bash
+  sudo systemctl daemon-reload
+  sudo systemctl restart bluetooth.service
+  ```
