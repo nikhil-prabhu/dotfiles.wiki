@@ -11,7 +11,7 @@
   sudo grub-mkconfig -o /boot/grub/grub.cfg
   ```
 
-# Enable Plymouth splash screen for boot
+# Enable Plymouth splash screen for boot (AMD GPU)
 
 - Install Plymouth: `sudo pacman -S plymouth`
 - Open `/etc/mkinitcpio.conf`, and find the `HOOKS=(...)` line. Within the braces, add `plymouth` after `systemd`, but before `sd-encrypt` [!IMPORTANT]
