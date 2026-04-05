@@ -23,11 +23,26 @@
   sudo grub-mkconfig -o /boot/grub/grub.cfg
   ```
 
-# Fix slow Steam downloads
+# Fix slow Steam downloads (DNS Latency Bottleneck)
 
-On Arch Linux, Steam downloads could be super slow regardless of internet speed or the selected download server. This is because Steam sends contant DNS requests for the multiple chunks of data it downloads, and it generally relies on the OS' DNS cache. By default, Arch Linux doesn't have this DNS caching service.
+### Problem
+On Arch Linux, Steam download speeds may be significantly lower than the actual ISP bandwidth (e.g., capping at 30 Mbps on a 400 Mbps line). This occurs because the Steam Linux client is exceptionally "chatty"; it sends individual DNS requests for the thousands of small data "chunks" it pulls from the Content Delivery Network (CDN). 
 
-To fix this, we just have to enable a DNS caching service. I'm using `systemd-resolved`.
+Because Arch Linux does not enable a local DNS cache by default, every chunk request requires a round-trip to the ISP's DNS servers. These micro-delays (20–50ms each) aggregate into a massive performance bottleneck that prevents the download stream from reaching full network saturation.
 
-- Run `sudo systemctl enable --now systemd-resolved`
-- Symlink `resolv.conf`: `sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
+### Solution: Local DNS Caching with `systemd-resolved`
+Enabling a local DNS resolver moves the lookup process from the network (milliseconds) to local memory (nanoseconds). This effectively eliminates the "handshake" delay for each data chunk.
+
+#### 1. Enable the Resolver Service
+This starts the `systemd-resolved` daemon, which acts as a local DNS stub listener on `127.0.0.53`.
+
+```bash
+sudo systemctl enable --now systemd-resolved
+```
+
+#### 2. Update the System Resolver Configuration
+For applications to actually use the local cache, /etc/resolv.conf must point to the systemd-resolved stub. The most robust way to do this on Arch is via a symbolic link:
+
+```bash
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+```
