@@ -22,3 +22,12 @@
   sudo mkinitcpio -P
   sudo grub-mkconfig -o /boot/grub/grub.cfg
   ```
+
+# Fix slow Steam downloads
+
+On Arch Linux, Steam downloads could be super slow regardless of internet speed or the selected download server. This is because Steam sends contant DNS requests for the multiple chunks of data it downloads, and it generally relies on the OS' DNS cache. By default, Arch Linux doesn't have this DNS caching service.
+
+To fix this, we just have to enable a DNS caching service. I'm using `systemd-resolved`.
+
+- Run `sudo systemctl enable --now systemd-resolved`
+- Symlink `resolv.conf`: `sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
