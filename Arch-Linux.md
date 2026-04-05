@@ -41,7 +41,7 @@ sudo systemctl enable --now systemd-resolved
 ```
 
 #### 2. Update the System Resolver Configuration
-For applications to actually use the local cache, /etc/resolv.conf must point to the systemd-resolved stub. The most robust way to do this on Arch is via a symbolic link:
+For applications to actually use the local cache, `/etc/resolv.conf` must point to the systemd-resolved stub. The most robust way to do this on Arch is via a symbolic link:
 
 ```bash
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
